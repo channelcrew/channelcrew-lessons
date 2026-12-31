@@ -1,0 +1,35 @@
+# The order matters: one idea per lesson, and a comparison only after each idea had its own lesson.
+name: Python Basics
+language: python
+hashtags: [pythonbasics]
+lessons:
+- teaches: print
+  goal: "print(): show text and numbers on the screen"
+- teaches: variables
+  goal: "Variables: a name that points to a value, and giving it a new value"
+  needs: [print]
+- teaches: f-strings
+  goal: "f-strings: putting values inside text"
+  needs: [variables]
+- teaches: if
+  goal: "if and else: running code only when something is true, and why indentation matters"
+  needs: [variables]
+- teaches: lists
+  goal: "Lists: several values in order, reading one by its position"
+  needs: [variables]
+- teaches: for loops
+  goal: "for loops: doing something once for every item in a list"
+  needs: [lists]
+  quiz: true
+- teaches: functions
+  goal: "Functions: def and return, your own reusable command"
+  needs: [variables]
+- teaches: tuples
+  goal: "Tuples: a fixed group of values that cannot change"
+  needs: [variables]
+- compares: [lists, tuples]
+  goal: "Lists vs tuples: when to use which"
+  quiz: true
+- teaches: dictionaries
+  goal: "Dictionaries: looking up a value by its key"
+  needs: [variables]

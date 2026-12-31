@@ -1,0 +1,29 @@
+name: Java Basics
+language: java
+hashtags: [javabasics]
+lessons:
+- teaches: printing
+  goal: "IO.println: show text and numbers on the screen"
+- teaches: int
+  goal: "int: a variable that holds a whole number"
+  needs: [printing]
+- teaches: String
+  goal: "String: a variable that holds text, and joining text with +"
+  needs: [printing]
+- teaches: if
+  goal: "if and else: choosing what runs"
+  needs: [int]
+- teaches: for loops
+  goal: "for loops: counting and repeating"
+  needs: [int]
+  quiz: true
+- teaches: arrays
+  goal: "Arrays: a fixed number of values of one type"
+  needs: [int, for loops]
+- teaches: methods
+  goal: "Methods: a named piece of work that returns a value"
+  needs: [int]
+- teaches: classes
+  goal: "Classes: a blueprint for objects with their own data"
+  needs: [methods, String]
+  quiz: true

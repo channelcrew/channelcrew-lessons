@@ -1,0 +1,29 @@
+name: Go Basics
+language: go
+hashtags: [golangbasics]
+lessons:
+- teaches: programs
+  goal: "Your first Go program: package main, func main and fmt.Println"
+- teaches: short variables
+  goal: "Short variables: making a variable with :="
+  needs: [programs]
+- teaches: if
+  goal: "if and else: choosing what runs, without brackets around the condition"
+  needs: [short variables]
+- teaches: for loops
+  goal: "for loops: the only loop Go has"
+  needs: [short variables]
+- teaches: slices
+  goal: "Slices: a list that can grow with append"
+  needs: [short variables]
+  quiz: true
+- teaches: functions
+  goal: "Functions: inputs, a result and their types"
+  needs: [short variables]
+- teaches: errors
+  goal: "Errors: returning a result and an error, and checking the error"
+  needs: [functions, if]
+- teaches: structs
+  goal: "Structs: several named values kept together"
+  needs: [short variables]
+  quiz: true

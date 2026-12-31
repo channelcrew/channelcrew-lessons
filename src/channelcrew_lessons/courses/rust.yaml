@@ -1,0 +1,29 @@
+name: Rust Basics
+language: rust
+hashtags: [rustbasics]
+lessons:
+- teaches: println
+  goal: "println!: show text and values on the screen"
+- teaches: let
+  goal: "let: a variable that cannot change unless you say so"
+  needs: [println]
+- teaches: mut
+  goal: "mut: allowing a variable to change"
+  needs: [let]
+- teaches: functions
+  goal: "Functions: typed inputs, and the last line as the result"
+  needs: [let]
+- teaches: ownership
+  goal: "Ownership: every value has one owner, and giving it away moves it"
+  needs: [let, functions]
+- teaches: borrowing
+  goal: "Borrowing: lending a value with & instead of giving it away"
+  needs: [ownership]
+  quiz: true
+- teaches: match
+  goal: "match: handling every possible case"
+  needs: [let]
+- teaches: Option
+  goal: "Option: a value that may be missing, without null"
+  needs: [match]
+  quiz: true

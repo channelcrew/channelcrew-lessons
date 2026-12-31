@@ -1,0 +1,66 @@
+# image: the official Docker image the code runs in. run: starts the file, inside the container.
+# error: picks the line a learner should see when the code fails on purpose.
+python:
+  name: Python
+  image: python:3.14-slim
+  file: lesson.py
+  run: python -I lesson.py
+  error: '^\w[\w.]*(?:Error|Exception|Interrupt|Exit|Warning|Group)\b.*$(?![\s\S]*^Traceback)'
+  docs: https://docs.python.org/3/
+  hashtags: [python, learnpython, coding]
+  comment: '#'
+  version: Python 3.14
+  keywords: [def, return, if, elif, else, for, while, in, import, from, as, class, try, except, finally, with, lambda, yield,
+    assert, pass, break, continue, and, or, not, is, None, "True", "False", nonlocal, global, raise, del, match, case]
+javascript:
+  name: JavaScript
+  image: node:24-slim
+  file: lesson.js
+  run: node lesson.js
+  error: '^(?:Uncaught )?\w*Error\b.*'
+  docs: https://developer.mozilla.org/docs/Web/JavaScript
+  hashtags: [javascript, learnjavascript, coding]
+  comment: '//'
+  version: JavaScript on Node.js 24, printing with console.log
+  keywords: [const, let, var, function, return, if, else, for, while, of, in, new, class, extends, this, try, catch, finally,
+    throw, async, await, import, export, from, "null", undefined, "true", "false", typeof, switch, case, break, continue, default]
+java:
+  name: Java
+  image: eclipse-temurin:25-jdk
+  file: Main.java
+  run: java -XX:-UsePerfData -XX:TieredStopAtLevel=1 -Xshare:auto Main.java
+  error: '^(?:Exception in thread .*|Main\.java:\d+: error: .*)'
+  docs: https://docs.oracle.com/en/java/javase/25/
+  hashtags: [java, learnjava, coding]
+  comment: '//'
+  version: 'Java 25, short form: void main() { IO.println("hi"); } with no class around it'
+  keywords: [void, int, double, boolean, char, long, String, var, return, if, else, for, while, new, class, record, interface,
+    extends, implements, this, static, final, public, private, try, catch, finally, throw, "null", "true", "false", switch, case,
+    break, continue, import, default]
+go:
+  name: Go
+  image: golang:1.26-alpine
+  file: main.go
+  run: go run main.go
+  error: '^(?:panic: .*|\./main\.go:\d+:\d+: .*)'
+  docs: https://go.dev/doc/
+  hashtags: [golang, learngolang, coding]
+  comment: '//'
+  version: Go 1.26, a full program with package main and func main
+  seconds: 60
+  max_lines: 14
+  keywords: [package, import, func, return, if, else, for, range, var, const, type, struct, interface, map, chan, go, defer,
+    select, switch, case, break, continue, default, nil, "true", "false", string, int, bool, error]
+rust:
+  name: Rust
+  image: rust:1-slim
+  file: main.rs
+  run: rustc -A warnings main.rs && ./main
+  error: '^error(?:\[E\d+\])?: .*|panicked at .*\n(.*)'
+  docs: https://doc.rust-lang.org/book/
+  hashtags: [rust, rustlang, coding]
+  comment: '//'
+  version: Rust, 2021 style, a full program with fn main
+  seconds: 40
+  keywords: [fn, let, mut, return, if, else, for, while, loop, in, match, struct, enum, impl, trait, use, pub, mod, self, Self,
+    as, ref, move, break, continue, "true", "false", String, i32, u32, f64, bool, usize, str, Some, None, Ok, Err]

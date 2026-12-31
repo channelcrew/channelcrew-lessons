@@ -1,0 +1,38 @@
+# Secrets and personal data - never commit
+.env
+.env.*
+!.env.example
+tokens/
+browser_profiles/
+*client_secret*.json
+*credentials*.json
+cookies*.txt
+cookies*.json
+
+# Runtime data
+data/
+*.db
+*.db-wal
+*.db-shm
+logs/
+media/
+reports/
+evidence/
+outbox/
+models/
+voice_samples/
+config.yaml
+sources.yaml
+
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+dist/
+build/
+*.egg-info/
+.pytest_cache/
+
+# Proof of permission is private
+evidence/

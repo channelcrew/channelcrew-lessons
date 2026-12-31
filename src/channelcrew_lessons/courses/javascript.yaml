@@ -1,0 +1,31 @@
+name: JavaScript Basics
+language: javascript
+hashtags: [javascriptbasics]
+lessons:
+- teaches: console.log
+  goal: "console.log(): show a value while you learn"
+- teaches: let
+  goal: "let: a variable whose value can change"
+  needs: [console.log]
+- teaches: const
+  goal: "const: a name that cannot be pointed at a new value"
+  needs: [console.log]
+- compares: [let, const]
+  goal: "let vs const: which one to reach for first"
+  quiz: true
+- teaches: template strings
+  goal: "Template strings: values inside text with backticks"
+  needs: [const]
+- teaches: arrays
+  goal: "Arrays: several values in order, reading one by its position"
+  needs: [const]
+- teaches: functions
+  goal: "Functions: name a piece of work and use it again"
+  needs: [const]
+- teaches: arrow functions
+  goal: "Arrow functions: a shorter way to write a small function"
+  needs: [functions]
+- teaches: map
+  goal: "map(): make a new array by changing every item"
+  needs: [arrays, arrow functions]
+  quiz: true
