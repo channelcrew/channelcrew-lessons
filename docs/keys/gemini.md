@@ -26,7 +26,7 @@ New keys only work for Gemini. If you use an older key without limits, Google re
 ## 2. Save it
 
 1. Run `channelcrew init`. It shows where your `.env` file is and never overwrites it.
-2. Open `.env` in a text editor and add this line, with your key:
+2. Open `.env` in a text editor. Fill in this line with your key, or add it if it is missing:
 
        GEMINI_API_KEY=YOUR_GEMINI_KEY
 
