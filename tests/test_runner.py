@@ -73,5 +73,7 @@ def test_command_shares_nothing_with_the_computer():
 
 
 def test_missing_docker_is_explained(monkeypatch):
-    monkeypatch.setenv("PATH", "")
+    def nothing(*args, **kwargs):
+        raise FileNotFoundError
+    monkeypatch.setattr(runner.subprocess, "run", nothing)
     assert "not installed" in runner.ready(languages.get({}, "python"))

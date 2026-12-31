@@ -17,7 +17,7 @@ Everything stays in your `channelcrew` folder: `courses/`, `lessons/`, the narra
 |---|---|
 | Container images | Downloaded from Docker Hub when you run `languages install` |
 | Narrator | Downloaded once from its GitHub page, and refused if it is not exactly the expected file |
-| `draft --ai` only | The lesson plan and draft are sent to Google with your key. The key travels in a header, never in the address |
+| `draft --ai` only | The lesson plan, the draft and any title advice you saved with channelcrew-insights are sent to Google with your key. The key travels in a header, never in the address |
 | `reel` only | The video goes to Instagram after you say yes |
 
 Never share your `.env` file. If a key leaks, delete it on the page where you made it and make a new one.

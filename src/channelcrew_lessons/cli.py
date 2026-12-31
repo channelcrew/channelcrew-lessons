@@ -63,7 +63,7 @@ def _course_show(args, cfg, db) -> None:
 
 
 def _draft(args, cfg, db) -> None:
-    file, doubts = work.draft(cfg, args.course, args.number, args.ai, args.replace)
+    file, doubts = work.draft(db, cfg, args.course, args.number, args.ai, args.replace)
     for doubt in doubts:
         print(f"CHECK THIS: {doubt}")
     print(f"{'AI draft' if args.ai else 'Lesson file'}: {file}\n{'Read and correct it' if args.ai else 'Fill it in'} with a text editor, then: "

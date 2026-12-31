@@ -38,12 +38,12 @@ def test_real_output_always_wins(python, fake_run):
     assert lessons.run_code(data, python) == [] and data["scenes"][1]["output"] == "Error: x"
 
 
-def test_template_must_be_filled_in(cfg, fake_run):
-    file, _ = work.draft(cfg, "python", None, False, False)
+def test_template_must_be_filled_in(db, cfg, fake_run):
+    file, _ = work.draft(db, cfg, "python", None, False, False)
     assert file.stem == "python-print"
     assert any("YOUR" in p for p in work.check(cfg, "python-print")[3])
     with pytest.raises(ValueError, match="exists already"):
-        work.draft(cfg, "python", 1, False, False)
+        work.draft(db, cfg, "python", 1, False, False)
     assert work.upcoming(cfg, courses.load(cfg, "python"))["number"] == 2
 
 
@@ -89,7 +89,7 @@ class Reply:
         return self.data
 
 
-def test_ai_draft_is_checked_and_corrected(cfg, fake_run, monkeypatch):
+def test_ai_draft_is_checked_and_corrected(db, cfg, fake_run, monkeypatch):
     monkeypatch.setenv("GEMINI_API_KEY", "test-key-value")
     bad = copy.deepcopy(LESSON)
     bad["scenes"][1]["output"] = "99"
@@ -99,16 +99,18 @@ def test_ai_draft_is_checked_and_corrected(cfg, fake_run, monkeypatch):
         sent.append((url, kw))
         return replies.pop(0)
     monkeypatch.setattr(ai.requests, "post", post)
-    file, doubts = work.draft(cfg, "python", 2, True, False)
+    db.set_state("insights:hints", ["Put a number in the title."])
+    file, doubts = work.draft(db, cfg, "python", 2, True, False)
     assert doubts == [] and not replies
+    assert "Put a number in the title." in sent[0][1]["json"]["contents"][0]["parts"][0]["text"]
     assert "really prints '7'" in sent[1][1]["json"]["contents"][0]["parts"][0]["text"]
     assert all("test-key-value" not in url and kw["headers"] == {"x-goog-api-key": "test-key-value"} for url, kw in sent)
     assert "written_by: ai" in file.read_text(encoding="utf-8") and "test-key-value" not in file.read_text(encoding="utf-8")
 
 
-def test_doubts_stay_visible(cfg, fake_run, monkeypatch):
+def test_doubts_stay_visible(db, cfg, fake_run, monkeypatch):
     monkeypatch.setattr(ai, "ask", lambda cfg, prompt: {"problems": ["still wrong"]} if prompt.startswith("You check") else copy.deepcopy(LESSON))
-    file, doubts = work.draft(cfg, "python", 2, True, False)
+    file, doubts = work.draft(db, cfg, "python", 2, True, False)
     assert doubts == ["still wrong"] and "# CHECK THIS: still wrong" in file.read_text(encoding="utf-8")
 
 

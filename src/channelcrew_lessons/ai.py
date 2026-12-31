@@ -111,7 +111,7 @@ def _check(info: dict, lang: dict, answer: dict) -> tuple[dict, list[str]]:
     return data, wrong or lessons.run_code(data, lang)
 
 
-def draft(cfg: dict, info: dict, lang: dict, say=print) -> tuple[dict, list[str]]:
+def draft(cfg: dict, info: dict, lang: dict, advice: list[str], say=print) -> tuple[dict, list[str]]:
     """-> (lesson, what is still doubtful)."""
     reason = runner.ready(lang)
     if reason:
@@ -121,6 +121,9 @@ def draft(cfg: dict, info: dict, lang: dict, say=print) -> tuple[dict, list[str]
         extra.append(f"This lesson compares {' and '.join(map(str, info['compares']))}: recall each in one line, then show when to use which.")
     if info["quiz"]:
         extra.append("Include one quiz scene near the end.")
+    if advice:
+        extra.append("What worked on this channel before (follow it if it fits; the title still starts as required): "
+                     + " ".join(clean_text(str(x), 120) for x in advice[:5]))
     say("Asking the AI for a draft...")
     answer = ask(cfg, WRITE.format(**{**info, "earlier": "; ".join(info["earlier"]) or "nothing yet", "next": info["next"] or "none: the last lesson"},
                                    version=lang["version"], max_lines=lang["max_lines"], width=lessons.MAX_WIDTH,

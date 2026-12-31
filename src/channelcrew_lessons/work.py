@@ -34,7 +34,7 @@ def upcoming(cfg: dict, course: dict) -> dict:
     raise ValueError(f"every lesson of '{course['id']}' has a file already")
 
 
-def draft(cfg: dict, course_id: str, number: int | None, use_ai: bool, replace: bool) -> tuple[Path, list[str]]:
+def draft(db: DB, cfg: dict, course_id: str, number: int | None, use_ai: bool, replace: bool) -> tuple[Path, list[str]]:
     course = courses.load(cfg, course_id)
     info = courses.lesson(course, number) if number else upcoming(cfg, course)
     file = lessons.path(cfg, info["id"])
@@ -42,7 +42,8 @@ def draft(cfg: dict, course_id: str, number: int | None, use_ai: bool, replace: 
         raise ValueError(f"{file} exists already. Add --replace to write it again; your changes in it will be lost")
     if not use_ai:
         return lessons.template(cfg, info), []
-    data, doubts = ai.draft(cfg, info, languages.get(cfg, info["language"]))
+    # advice the user approved in channelcrew-insights, if they use it
+    data, doubts = ai.draft(cfg, info, languages.get(cfg, info["language"]), db.get_state("insights:hints") or [])
     note = "AI draft. Read all of it and correct it: the AI can be wrong even when the code runs."
     return lessons.save(cfg, data, "\n".join([note, *(f"CHECK THIS: {' '.join(d.split())}" for d in doubts)])), doubts
 
